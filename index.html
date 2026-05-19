@@ -3,331 +3,176 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Calicut Trading | Home</title>
+    <title>New Calicut Trading | Online Store</title>
     <style>
-        /* ==========================================================================
-           1. MODERN STYLE FRAMEWORK
-           ========================================================================== */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #f8fafc;
-            color: #1e293b;
-            line-height: 1.6;
-        }
-
-        /* Navigation Header */
-        header {
-            background-color: #0f172a;
-            color: #ffffff;
-            padding: 18px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        }
-
-        .logo-container .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            color: #38bdf8;
-            text-decoration: none;
-        }
-
-        .logo-container span {
-            display: block;
-            font-size: 0.75rem;
-            color: #94a3b8;
-            letter-spacing: 2px;
-            font-weight: 500;
-        }
-
-        nav a {
-            color: #cbd5e1;
-            text-decoration: none;
-            margin-left: 25px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: all 0.3s ease;
-            padding: 8px 12px;
-            border-radius: 4px;
-        }
-
-        nav a:hover, nav a.active {
-            color: #38bdf8;
-            background-color: rgba(56, 189, 248, 0.1);
-        }
-
-        /* Hero / Interactive Index Page Banner */
-        .hero {
-            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.75)), 
-                        url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
-            height: 75vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: white;
-            padding: 0 24px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.6rem;
-            margin-bottom: 20px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
-
-        .hero-content p {
-            font-size: 1.3rem;
-            margin-bottom: 35px;
-            max-width: 750px;
-            margin-left: auto;
-            margin-right: auto;
-            color: #cbd5e1;
-            font-weight: 400;
-        }
-
-        /* Buttons */
-        .btn {
-            background-color: #38bdf8;
-            color: #0f172a;
-            padding: 14px 32px;
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 6px;
-            transition: all 0.3s ease;
-            display: inline-block;
-            margin: 10px;
-            box-shadow: 0 4px 6px -1px rgba(56, 189, 248, 0.2);
-        }
-
-        .btn-secondary {
-            background-color: #22c55e;
-            color: white;
-            box-shadow: 0 4px 6px -1px rgba(34, 197, 94, 0.2);
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            filter: brightness(1.1);
-        }
-
-        /* Main Core Divisions Container */
-        .container {
-            padding: 80px 6%;
-            max-width: 1300px;
-            margin: auto;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        h2 {
-            font-size: 2.4rem;
-            color: #0f172a;
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .section-subtitle {
-            color: #64748b;
-            margin-bottom: 50px;
-            font-size: 1.15rem;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Departments & Highlights Grid */
-        .departments-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .dept-card {
-            background: #ffffff;
-            padding: 40px 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            text-align: left;
-        }
-
-        .dept-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
-            border-color: #cbd5e1;
-        }
-
-        .dept-card h3 {
-            font-size: 1.6rem;
-            color: #0f172a;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            font-weight: 700;
-        }
-
-        .dept-card p {
-            color: #475569;
-            font-size: 1rem;
-            margin-bottom: 20px;
-            flex-grow: 1;
-        }
-
-        /* Highlights list inside cards */
-        .highlights-list {
-            list-style: none;
-            margin-bottom: 25px;
-            background: #f8fafc;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            color: #334155;
-            border-left: 4px solid #38bdf8;
-        }
-
-        .dept-card.rental-card .highlights-list {
-            border-left-color: #22c55e;
-        }
-
-        .highlights-list li {
-            margin-bottom: 8px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .highlights-list li:last-child {
-            margin-bottom: 0;
-        }
-
-        .badge-count {
-            background: #e2e8f0;
-            color: #475569;
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.75rem;
-            font-weight: bold;
-        }
-
-        /* Footer Section */
-        footer {
-            background-color: #0f172a;
-            color: #94a3b8;
-            text-align: center;
-            padding: 50px 20px;
-            font-size: 0.95rem;
-            margin-top: 80px;
-            border-top: 4px solid #38bdf8;
-        }
-
-        footer p {
-            margin-bottom: 8px;
-        }
-
-        footer .contact-info {
-            color: #f1f5f9;
-            font-weight: 600;
-            margin-top: 15px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; padding-bottom: 60px; }
+        header { background-color: #0f172a; color: white; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .logo-container .logo { font-size: 1.4rem; font-weight: 800; color: #38bdf8; text-decoration: none; text-transform: uppercase; }
+        .logo-container span { display: block; font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px; }
+        .cart-trigger-btn { background-color: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .cart-count-badge { background-color: #ef4444; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.75rem; }
+        .shop-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 40px 6%; text-align: center; }
+        .search-container { max-width: 600px; margin: 25px auto 0 auto; }
+        .search-input { width: 100%; padding: 14px 20px; border-radius: 8px; border: none; font-size: 1rem; outline: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .catalog-container { padding: 20px 6%; max-width: 1300px; margin: auto; }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .item-card { background: white; border-radius: 10px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 4px 6px rgba(0,0,0,0.01); display: flex; flex-direction: column; justify-content: space-between; }
+        .item-card h3 { font-size: 1.1rem; color: #0f172a; margin-bottom: 12px; font-weight: 700; min-height: 44px; }
+        .rate-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 12px; margin-top: auto; }
+        .rate-value { font-size: 1.2rem; font-weight: 700; color: #22c55e; }
+        .stock-label { font-size: 0.85rem; color: #64748b; margin-bottom: 15px; display: flex; justify-content: space-between; }
+        .category-badge { background-color: #e0f2fe; color: #0369a1; font-size: 0.75rem; padding: 4px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; font-weight: 600; text-transform: uppercase; }
+        .add-to-cart-btn { width: 100%; background-color: #0f172a; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .add-to-cart-btn:hover { background-color: #38bdf8; color: #0f172a; }
+        .cart-sidebar { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background-color: white; box-shadow: -5px 0 25px rgba(0,0,0,0.15); z-index: 1000; transition: right 0.3s; display: flex; flex-direction: column; padding: 25px; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 15px; }
+        .close-cart-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+        .cart-items-list { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .checkout-submit-btn { width: 100%; background-color: #22c55e; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 15px; }
+        .takeaway-form input { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 10px; margin-top: 4px; }
+        .no-results { text-align: center; color: #64748b; padding: 40px; width: 100%; grid-column: 1/-1; }
     </style>
 </head>
 <body>
-
     <header>
         <div class="logo-container">
-            <a href="index.html" class="logo">NEW CALICUT TRADING</a>
-            <span>STATIONERY • GARDENING • HEAVY RENTALS</span>
+            <a href="#" class="logo">New Calicut Trading</a>
+            <span>Live Web Catalog</span>
         </div>
-        <nav>
-            <a href="index.html" class="active">Home</a>
-            <a href="shop.html">Our Shop Items</a>
-            <a href="rentals.html">Heavy Tool Rentals</a>
-        </nav>
+        <button class="cart-trigger-btn" onclick="toggleCart(true)">🛒 Basket <span class="cart-count-badge" id="cartCount">0</span></button>
     </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Your All-in-One Store <br>in Calicut</h1>
-            <p>Explore over 3,800 active stock items spanning high-grade stationery, toys, exotic plants, premium fertilizers, and professional industrial heavy tools on hire.</p>
-            <a href="shop.html" class="btn">Search Shop Items</a>
-            <a href="rentals.html" class="btn btn-secondary">Rent Heavy Tools</a>
+    <section class="shop-banner">
+        <h1>Welcome to Our Store</h1>
+        <p>Search products below, add items to your cart, and place your order instantly!</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search item by name..." onkeyup="filterStoreItems()">
         </div>
     </section>
 
-    <section class="container">
-        <div class="text-center">
-            <h2>Explore Store Departments</h2>
-            <p class="section-subtitle">We transparently share our live stock volume and fixed price rates across all segments.</p>
+    <main class="catalog-container">
+        <div class="item-grid" id="itemGrid">
+            <div class="no-results" id="noResults">Loading inventory catalog data...</div>
         </div>
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Checkout Basket</h3>
+            <button class="close-cart-btn" onclick="toggleCart(false)">×</button>
+        </div>
+        <div class="cart-items-list" id="cartItems"></div>
+        <div style="margin-top:20px; font-weight:bold; font-size:1.2rem; display:flex; justify-content:space-between;">
+            <span>Total:</span><span id="cartTotal">₹0.00</span>
+        </div>
+        <form class="takeaway-form" onsubmit="submitOrder(event)" style="margin-top:15px;">
+            <label>Your Name</label><input type="text" id="custName" required placeholder="Name">
+            <button type="submit" class="checkout-submit-btn">Send Order via WhatsApp</button>
+        </form>
+    </div>
+
+    <script>
+        // 🛑 CHANGE THIS TO YOUR SHOP'S WHATSAPP NUMBER 
+        // Must include Country Code without + sign (e.g., "919876543210" for India)
+        const WHATSAPP_NUMBER = "910000000000"; 
         
-        <div class="departments-grid">
-            <div class="dept-card">
-                <div>
-                    <h3>📚 Stationery & Toys</h3>
-                    <p>Complete supply sets for students, businesses, and childcare. Includes 750+ item variants from school workbooks to premium educational block activities.</p>
-                    <ul class="highlights-list">
-                        <li><span>Building Blocks sets</span> <span class="badge-count">Rate: ₹230+</span></li>
-                        <li><span>ABCD Learning Puzzles</span> <span class="badge-count">Rate: ₹110+</span></li>
-                        <li><span>Office & Account Books</span> <span class="badge-count">Rate: ₹130</span></li>
-                    </ul>
+        let storeItems = [];
+        let basket = [];
+
+        // Fetch and parse the CSV data hosted directly on your GitHub repository
+        fetch('GTCT_Items_1777221486635newcalicut.csv')
+            .then(response => response.text())
+            .then(data => {
+                let lines = data.split('\n');
+                for(let i = 1; i < lines.length; i++) {
+                    if(!lines[i].trim()) continue;
+                    // Split rows by comma while properly ignoring commas inside quotation marks
+                    let row = lines[i].split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.trim().replace(/^"|"$/g, ''));
+                    if(row[2]) {
+                        storeItems.push({
+                            name: row[2],
+                            category: row[3] || 'General',
+                            rate: parseFloat(row[7] || 0).toFixed(2),
+                            stock: parseFloat(row[10] || 0)
+                        });
+                    }
+                }
+                renderCatalog(storeItems);
+            })
+            .catch(err => {
+                document.getElementById('noResults').innerText = "Error loading inventory file. Please make sure your file 'GTCT_Items_1777221486635newcalicut.csv' is uploaded inside your GitHub repository.";
+                console.error(err);
+            });
+
+        function renderCatalog(items) {
+            const grid = document.getElementById('itemGrid');
+            if(items.length === 0) { grid.innerHTML = '<div class="no-results">No items found.</div>'; return; }
+            
+            grid.innerHTML = items.map((item, index) => `
+                <div class="item-card" data-name="${item.name.toLowerCase()}">
+                    <div>
+                        <span class="category-badge">${item.category}</span>
+                        <h3>${item.name}</h3>
+                    </div>
+                    <div>
+                        <div class="stock-label"><span>Stock Available:</span><strong>${item.stock}</strong></div>
+                        <div class="rate-row"><span>Price:</span><span class="rate-value">₹${item.rate}</span></div>
+                        <button class="add-to-cart-btn" style="margin-top:12px;" onclick="addToBasket('${item.name.replace(/'/g, "\\'")}', ${item.rate})">Add to Basket</button>
+                    </div>
                 </div>
-                <a href="shop.html" class="btn" style="margin: 0; text-align: center;">Browse 750+ Items</a>
-            </div>
+            `).join('');
+            document.getElementById('noResults').style.display = 'none';
+        }
 
-            <div class="dept-card">
-                <div>
-                    <h3>🌱 Garden, Seeds & Manure</h3>
-                    <p>Nurture your home garden or plantation fields with authentic local & hybrid plants, seeds, nursery pots, and organic fertilizers (*Valam*).</p>
-                    <ul class="highlights-list">
-                        <li><span>Fresh Garden Lilly Pots</span> <span class="badge-count">Rate: ₹50</span></li>
-                        <li><span>Kissan Organic Bone Meal</span> <span class="badge-count">Rate: ₹40</span></li>
-                        <li><span>Premium Coir Pith Packs</span> <span class="badge-count">Rate: ₹150</span></li>
-                    </ul>
-                </div>
-                <a href="file:///C:/Users/MY%20PC/OneDrive/Desktop/shop.html" class="btn" style="margin: 0; text-align: center;">View Plants & Manure</a>
-            </div>
+        function toggleCart(show) { document.getElementById('cartSidebar').classList.toggle('open', show); }
+        
+        function addToBasket(name, price) {
+            let found = basket.find(i => i.name === name);
+            if(found) found.qty++; else basket.push({ name, price, qty: 1 });
+            updateBasketUI(); toggleCart(true);
+        }
 
-            <div class="dept-card rental-card">
-                <div>
-                    <h3>🛠️ Industrial Tool Rentals</h3>
-                    <p>Avoid expensive upfront costs for short term tasks. Book heavy-duty construction cutter equipment, saws, and masonry gear directly on affordable daily terms.</p>
-                    <ul class="highlights-list">
-                        <li><span>Concrete Cutters (Big)</span> <span class="badge-count">₹1,000 / day</span></li>
-                        <li><span>Electric Jackhammers</span> <span class="badge-count">₹600 / day</span></li>
-                        <li><span>High Power Chain Saws</span> <span class="badge-count">₹500 / day</span></li>
-                    </ul>
-                </div>
-                <a href="file:///C:/Users/MY%20PC/OneDrive/Desktop/rentals.html" class="btn btn-secondary" style="margin: 0; text-align: center;">Book a Rental Tool</a>
-            </div>
-        </div>
-    </section>
+        function updateBasketUI() {
+            document.getElementById('cartCount').innerText = basket.reduce((a, b) => a + b.qty, 0);
+            let total = 0;
+            document.getElementById('cartItems').innerHTML = basket.map(i => {
+                total += i.price * i.qty;
+                return `<div class="cart-item"><div><h4>${i.name}</h4><small>₹${i.price} x ${i.qty}</small></div><strong>₹${(i.price*i.qty).toFixed(2)}</strong></div>`;
+            }).join('');
+            document.getElementById('cartTotal').innerText = '₹' + total.toFixed(2);
+        }
 
-    <footer>
-        <p>&copy; 2026 NEW CALICUT TRADING. All Rights Reserved.</p>
-        <p>Providing trustworthy retail solutions across Kerala.</p>
-        <p class="contact-info">📍 Location: Calicut, Kerala, India | 📞 Phone Support: +91 98765 43210</p>
-    </footer>
+        function submitOrder(e) {
+            e.preventDefault();
+            if(basket.length === 0) return alert('Your cart is empty!');
+            
+            let name = document.getElementById('custName').value;
+            let total = document.getElementById('cartTotal').innerText;
+            
+            // Format message string for WhatsApp
+            let message = `*New Order from Website*\n`;
+            message += `*Customer Name:* ${name}\n`;
+            message += `-------------------------\n`;
+            basket.forEach(i => {
+                message += `• ${i.name} (x${i.qty}) - ₹${(i.price * i.qty).toFixed(2)}\n`;
+            });
+            message += `-------------------------\n`;
+            message += `*Total Amount:* ${total}`;
 
+            // Open WhatsApp redirect link
+            let url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function filterStoreItems() {
+            let q = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.item-card').forEach(c => {
+                c.style.display = c.getAttribute('data-name').includes(q) ? 'flex' : 'none';
+            });
+        }
+    </script>
 </body>
 </html>
