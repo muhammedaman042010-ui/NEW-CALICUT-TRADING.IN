@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Calicut Trading | Heavy Tool Rentals</title>
+    <style>
+        /* ==========================================================================
+           1. CORE BRANDING & NAVIGATION STYLING
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .logo-container .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .logo-container span {
+            display: block;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #38bdf8;
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+
+        /* ==========================================================================
+           2. RENTAL HERO & PRODUCTS DISPLAY
+           ========================================================================== */
+        .rental-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+            color: white;
+            padding: 50px 6%;
+            text-align: center;
+        }
+
+        .rental-banner h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .container {
+            padding: 50px 6%;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .grid-title {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #0f172a;
+            border-left: 5px solid #22c55e;
+            padding-left: 12px;
+        }
+
+        .rental-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border-radius: 10px;
+            border-top: 4px solid #22c55e;
+            border-left: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        .tool-card h3 {
+            font-size: 1.2rem;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .rate-box {
+            background-color: #f0fdf4;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rate-label {
+            font-size: 0.85rem;
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .rate-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        .status-badge {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #15803d;
+            background-color: #dcfce7;
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        /* ==========================================================================
+           3. BOOKING REGISTRATION FORM
+           ========================================================================== */
+        .booking-section {
+            background-color: #f1f5f9;
+            padding: 60px 6%;
+            border-radius: 16px;
+            max-width: 750px;
+            margin: 0 auto 40px auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .booking-section h2 {
+            font-size: 1.8rem;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .booking-section p {
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #22c55e;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #16a34a;
+        }
+
+        /* Footer Section */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+            margin-top: 80px;
+            border-top: 4px solid #38bdf8;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="file:///C:/Users/MY%20PC/OneDrive/Desktop/index.html" class="logo">NEW CALICUT TRADING</a>
+            <span>STATIONERY • GARDENING • HEAVY RENTALS</span>
+        </div>
+        <nav>
+            <a href="file:///C:/Users/MY%20PC/OneDrive/Desktop/index.html">Home</a>
+            <a href="shop.html">Our Shop Items</a>
+            <a href="rentals.html" class="active">Heavy Tool Rentals</a>
+        </nav>
+    </header>
+
+    <section class="rental-banner">
+        <h1>Heavy Tool & Machinery Rentals</h1>
+        <p>Save project expenses with premium construction tools available on immediate, flexible terms.</p>
+    </section>
+
+    <main class="container">
+        
+        <h2 class="grid-title">Available Machinery List</h2>
+        
+        <div class="rental-grid">
+            
+            <div class="tool-card">
+                <h3>Concrete Cutter Machine (Big)</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹1,000</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>Jackhammer / Demolition Breaker (Big)</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹600</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>Industrial Motor Chain Saw</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹500</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>High Pressure Car Washer Pump</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹600</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>Heavy Duty Drilling Machine (Big)</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹200</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <h3>Hand-Held Profile Cutter Gear</h3>
+                <div>
+                    <div class="rate-box">
+                        <span class="rate-label">Daily Rent</span>
+                        <span class="rate-price">₹100</span>
+                    </div>
+                    <span class="status-badge">Available for Hire</span>
+                </div>
+            </div>
+            
+        </div>
+
+        <section class="booking-section">
+            <h2>Reserve a Machinery Tool</h2>
+            <p>Select your equipment and fill in your info. Our local desk officer will call you to confirm pick-up timings.</p>
+            
+            <form id="rentalForm" onsubmit="handleBookingSubmit(event)">
+                <div class="form-group">
+                    <label for="clientName">Full Customer Name</label>
+                    <input type="text" id="clientName" class="form-control" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="clientPhone">Mobile Number</label>
+                    <input type="tel" id="clientPhone" class="form-control" required placeholder="Enter 10-digit mobile number">
+                </div>
+
+                <div class="form-group">
+                    <label for="chosenTool">Select Heavy Tool to Hire</label>
+                    <select id="chosenTool" class="form-control" required>
+                        <option value="">-- Choose machinery variant --</option>
+                        <option value="cutter_big">Concrete Cutter Machine (Big)</option>
+                        <option value="jackhammer_big">Jackhammer Demolition Breaker (Big)</option>
+                        <option value="chainsaw">Industrial Motor Chain Saw</option>
+                        <option value="carwash">High Pressure Car Washer Pump</option>
+                        <option value="drill">Heavy Duty Drilling Machine (Big)</option>
+                        <option value="handcutter">Hand-Held Profile Cutter Gear</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="rentalDate">Required From Date</label>
+                    <input type="date" id="rentalDate" class="form-control" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Booking Request</button>
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 NEW CALICUT TRADING. All Rights Reserved.</p>
+        <p>📍 Calicut, Kerala, India | 📞 Support Line: +91 98765 43210</p>
+    </footer>
+
+    <script>
+        function handleBookingSubmit(event) {
+            event.preventDefault(); 
+            
+            const nameInput = document.getElementById('clientName').value;
+            const phoneInput = document.getElementById('clientPhone').value;
+            const toolElement = document.getElementById('chosenTool');
+            const toolName = toolElement.options[toolElement.selectedIndex].text;
+            const dateInput = document.getElementById('rentalDate').value;
+            
+            // Format a clean data record object
+            const newRequest = {
+                customerName: nameInput,
+                phone: phoneInput,
+                tool: toolName,
+                date: dateInput
+            };
+
+            // Pull previous bookings list from the sharing memory cache
+            let existingBookings = JSON.parse(localStorage.getItem('rentalBookings')) || [];
+            existingBookings.push(newRequest);
+            
+            // Push updated lists out to sharing pool
+            localStorage.setItem('rentalBookings', JSON.stringify(existingBookings));
+            
+            // User alert notification
+            alert(`Hello ${nameInput}! Your booking request for "${toolName}" has been received. Our team at New Calicut Trading will reach out to your phone number shortly to verify and lock your dates.`);
+            
+            document.getElementById('rentalForm').reset(); 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Calicut Trading | Admin Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f1f5f9; color: #1e293b; display: flex; min-height: 100vh; }
+        
+        .sidebar { width: 260px; background-color: #0f172a; color: white; padding: 30px 20px; position: fixed; height: 100vh; }
+        .sidebar h2 { font-size: 1.2rem; color: #38bdf8; margin-bottom: 5px; }
+        .sidebar span { font-size: 0.75rem; color: #64748b; display: block; margin-bottom: 40px; }
+        .sidebar a { display: block; color: #cbd5e1; text-decoration: none; padding: 12px 15px; border-radius: 6px; margin-bottom: 10px; font-weight: 600; font-size: 0.95rem; }
+        .sidebar a.active, .sidebar a:hover { background-color: #1e293b; color: #38bdf8; }
+
+        .main-content { margin-left: 260px; flex-grow: 1; padding: 40px; }
+        .header-title { margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
+        @media (max-width: 1250px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+        .card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); border: 1px solid #e2e8f0; margin-bottom: 30px; }
+        .card h2 { font-size: 1.3rem; margin-bottom: 20px; color: #0f172a; display: flex; align-items: center; gap: 10px; }
+        
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 0.9rem; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
+        
+        .btn-submit { width: 100%; background-color: #38bdf8; border: none; padding: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; color: #0f172a; }
+        .btn-csv { width: 100%; background-color: #22c55e; color: white; border: none; padding: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; }
+        
+        .table-wrapper { margin-top: 15px; max-height: 350px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 6px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+        th { background-color: #f8fafc; padding: 12px; font-weight: 700; border-bottom: 2px solid #e2e8f0; position: sticky; top: 0; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+        
+        .badge-pill { padding: 3px 8px; border-radius: 12px; font-size: 0.72rem; font-weight: bold; display: inline-block; }
+        .badge-blue { background-color: #e0f2fe; color: #0369a1; }
+        .empty-text { color: #94a3b8; text-align: center; padding: 20px; font-style: italic; }
+        
+        .status-pending { background-color: #f3f4f6; color: #374151; }
+        .status-processing { background-color: #fef08a; color: #854d0e; }
+        .status-ready { background-color: #bbf7d0; color: #166534; }
+        .status-pickedup { background-color: #e0f2fe; color: #0369a1; }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>NEW CALICUT Dashboard</h2>
+        <span>ADMIN MANAGEMENT PANEL</span>
+        <a href="index.html">← Back to Store Website</a>
+        <a href="shop.html" target="_blank">🛒 View Live Shop Page</a>
+        <a href="#" class="active">📊 Manage Inventory & Requests</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header-title"><h1>Store Control Center (Cloud Database Sync)</h1></div>
+
+        <div class="dashboard-grid">
+            
+            <div>
+                <div class="card">
+                    <h2>📥 Bulk Import Items via CSV</h2>
+                    <div style="background:#f8fafc; border-left:4px solid #22c55e; padding:10px; font-size:0.8rem; margin-bottom:15px; color:#475569;">
+                        Format requirement: Headers must be exactly <code>itemName,category,rate,stock</code>
+                    </div>
+                    <div class="form-group">
+                        <input type="file" id="csvFileInput" class="form-control" accept=".csv">
+                    </div>
+                    <button class="btn-csv" onclick="importCSVFile()">Process & Upload CSV Items</button>
+                </div>
+
+                <div class="card">
+                    <h2>➕ Add New Item Manually</h2>
+                    <form id="addItemForm" onsubmit="saveNewItem(event)">
+                        <div class="form-group">
+                            <label>Product Name</label>
+                            <input type="text" id="itemName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category Division</label>
+                            <select id="itemCategory" class="form-control" required>
+                                <option value="stationery">Stationery</option>
+                                <option value="toys">Toys</option>
+                                <option value="plants">Plants & Flowers</option>
+                                <option value="fertilizers">Fertilizers & Seeds</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Rate / Price (₹)</label>
+                            <input type="number" id="itemRate" class="form-control" required min="0" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Count</label>
+                            <input type="text" id="itemStock" class="form-control" placeholder="eg. 50 Qty" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Publish Item to Catalog</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <h3>Active Catalog Inventory:</h3>
+                        <button onclick="clearAllItems()" style="padding:4px 8px; background:#ef4444; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.75rem;">Clear All</button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead><tr><th>Item Name</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+                            <tbody id="customItemsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="card" style="border-top: 4px solid #38bdf8;">
+                    <h2>🛍️ Incoming Shop Takeaway Orders</h2>
+                    <p style="color:#64748b; font-size:0.85rem; margin-bottom:15px;">Live checkout reservations. Click action buttons to notify tracking customer.</p>
+                    <div class="table-wrapper" style="max-height: 450px;">
+                        <table>
+                            <thead><tr><th>Customer Info</th><th>Items Ordered</th><th>Total</th><th>Status & Actions</th></tr></thead>
+                            <tbody id="takeawayOrdersTable"></tbody>
+                        </table>
+                    </div>
+                    <button onclick="clearAllTakeaway()" style="margin-top:15px; padding:6px 12px; background:#ef4444; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.8rem;">Clear Takeaway Logs</button>
+                </div>
+
+                <div class="card" style="border-top: 4px solid #22c55e;">
+                    <h2>📥 Live Rental Booking Requests</h2>
+                    <div class="table-wrapper" style="max-height: 400px;">
+                        <table>
+                            <thead><tr><th>Client Info</th><th>Requested Heavy Tool</th><th>Date</th></tr></thead>
+                            <tbody id="rentalRequestsTable"></tbody>
+                        </table>
+                    </div>
+                    <button onclick="clearAllRequests()" style="margin-top:15px; padding:6px 12px; background:#ef4444; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.8rem;">Clear Rental Logs</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ==========================================================================
+        // PASTE YOUR COPIED CONFIG OBJECT DIRECTLY IN HERE:
+        // ==========================================================================
+        var firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
+            databaseURL: "https://YOUR-PROJECT-ID-default-rtdb.firebaseio.com",
+            projectId: "YOUR-PROJECT-ID",
+            storageBucket: "YOUR-PROJECT-ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        var database = firebase.database();
+
+        window.onload = function() {
+            // Live Cloud Observers
+            database.ref('customStoreItems').on('value', function(snapshot) {
+                displayCustomItems(snapshot.val() || []);
+            });
+
+            database.ref('takeawayOrders').on('value', function(snapshot) {
+                displayTakeawayOrders(snapshot.val() || {});
+            });
+
+            database.ref('rentalBookings').on('value', function(snapshot) {
+                displayRentalRequests(snapshot.val() || {});
+            });
+        };
+
+        function saveNewItem(e) {
+            e.preventDefault();
+            const newItem = {
+                name: document.getElementById('itemName').value,
+                category: document.getElementById('itemCategory').value,
+                rate: parseFloat(document.getElementById('itemRate').value).toFixed(2),
+                stock: document.getElementById('itemStock').value
+            };
+            
+            database.ref('customStoreItems').once('value', function(snapshot) {
+                let items = snapshot.val() || [];
+                items.push(newItem);
+                database.ref('customStoreItems').set(items);
+                document.getElementById('addItemForm').reset();
+            });
+        }
+
+        function importCSVFile() {
+            const fileInput = document.getElementById('csvFileInput');
+            if (!fileInput.files[0]) { alert("Select a CSV first!"); return; }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const lines = e.target.result.split('\n');
+                const headers = lines[0].split(',').map(h => h.trim().replace(/['"]+/g, ''));
+                const nIdx = headers.indexOf('itemName'), cIdx = headers.indexOf('category'), rIdx = headers.indexOf('rate'), sIdx = headers.indexOf('stock');
+
+                if (nIdx===-1||cIdx===-1||rIdx===-1||sIdx===-1) { alert("Invalid columns format!"); return; }
+
+                database.ref('customStoreItems').once('value', function(snapshot) {
+                    let items = snapshot.val() || [];
+                    for(let i=1; i<lines.length; i++) {
+                        if(!lines[i].trim()) continue;
+                        const row = lines[i].split(',').map(cell => cell.trim().replace(/['"]+/g, ''));
+                        items.push({ name: row[nIdx], category: row[cIdx].toLowerCase(), rate: parseFloat(row[rIdx]||0).toFixed(2), stock: row[sIdx] });
+                    }
+                    database.ref('customStoreItems').set(items);
+                    fileInput.value = ''; alert("Bulk items successfully imported to Cloud!");
+                });
+            };
+            reader.readAsText(fileInput.files[0]);
+        }
+
+        function displayCustomItems(items) {
+            const tbody = document.getElementById('customItemsTable');
+            if(items.length===0) { tbody.innerHTML=`<tr><td colspan="4" class="empty-text">No custom inventory items.</td></tr>`; return; }
+            tbody.innerHTML = items.map(i => `<tr><td style="font-weight:600;">${i.name}</td><td style="text-transform:capitalize;">${i.category}</td><td>₹${i.rate}</td><td style="color:#ea580c; font-weight:bold;">${i.stock}</td></tr>`).join('');
+        }
+
+        function displayTakeawayOrders(ordersObj) {
+            const tbody = document.getElementById('takeawayOrdersTable');
+            const keys = Object.keys(ordersObj);
+            if(keys.length===0) { tbody.innerHTML=`<tr><td colspan="4" class="empty-text">No takeaway entries found.</td></tr>`; return; }
+            
+            tbody.innerHTML = keys.slice().reverse().map((key) => {
+                const o = ordersObj[key];
+                let currentStatus = o.status || 'Pending';
+                let badgeClass = 'status-pending';
+                if (currentStatus === 'Processing') badgeClass = 'status-processing';
+                if (currentStatus === 'Ready') badgeClass = 'status-ready';
+                if (currentStatus === 'Picked Up') badgeClass = 'status-pickedup';
+
+                return `
+                <tr>
+                    <td><strong>${o.customerName}</strong><br><span style="font-size:0.8rem; color:#64748b;">📞 ${o.phone}</span><br><span style="font-size:0.75rem; color:#94a3b8;">🕒 ${o.date}</span></td>
+                    <td style="max-width:180px; font-size:0.85rem;"><span class="badge-pill badge-blue">${o.items}</span></td>
+                    <td style="font-weight:700; color:#22c55e;">${o.total}</td>
+                    <td>
+                        <div style="margin-bottom:8px;"><span class="badge-pill ${badgeClass}">${currentStatus}</span></div>
+                        <div style="display: flex; flex-direction: column; gap: 4px; max-width: 110px;">
+                            <button onclick="changeOrderStatus('${key}', 'Processing')" style="padding:3px 6px; background:#eab308; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:bold;">Processing</button>
+                            <button onclick="changeOrderStatus('${key}', 'Ready')" style="padding:3px 6px; background:#22c55e; color:white; border:none; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:bold;">Ready</button>
+                            <button onclick="changeOrderStatus('${key}', 'Picked Up')" style="padding:3px 6px; background:#0f172a; color:#38bdf8; border:1px solid #38bdf8; border-radius:4px; cursor:pointer; font-size:0.72rem; font-weight:bold;">Picked Up</button>
+                        </div>
+                    </td>
+                </tr>
+            `}).join('');
+        }
+
+        function changeOrderStatus(key, targetStatus) {
+            database.ref('takeawayOrders/' + key + '/status').set(targetStatus);
+        }
+
+        function displayRentalRequests(requestsObj) {
+            const tbody = document.getElementById('rentalRequestsTable');
+            const keys = Object.keys(requestsObj);
+            if(keys.length===0) { tbody.innerHTML=`<tr><td colspan="3" class="empty-text">No requests logs.</td></tr>`; return; }
+            tbody.innerHTML = keys.reverse().map(key => {
+                const r = requestsObj[key];
+                return `<tr><td><strong>${r.customerName}</strong><br><span style="font-size:0.8rem; color:#64748b;">📞 ${r.phone}</span></td><td><span class="badge-pill" style="background-color:#dcfce7; color:#166534;">${r.tool}</span></td><td style="font-size:0.8rem; color:#64748b;">${r.date}</td></tr>`;
+            }).join('');
+        }
+
+        function clearAllItems() { if(confirm("Clear catalog?")) { database.ref('customStoreItems').remove(); } }
+        function clearAllRequests() { if(confirm("Clear rental logs?")) { database.ref('rentalBookings').remove(); } }
+        function clearAllTakeaway() { if(confirm("Clear takeaway orders?")) { database.ref('takeawayOrders').remove(); } }
+    </script>
+</body>
+</html>

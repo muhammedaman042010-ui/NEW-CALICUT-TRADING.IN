@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Calicut Trading | Our Shop</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: #f8fafc; color: #1e293b; line-height: 1.6; padding-bottom: 60px; }
+
+        header { background-color: #0f172a; color: #ffffff; padding: 18px 6%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 999; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .logo-container .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 1.5px; color: #38bdf8; text-decoration: none; }
+        .logo-container span { display: block; font-size: 0.75rem; color: #94a3b8; letter-spacing: 2px; font-weight: 500; }
+        nav { display: flex; align-items: center; }
+        nav a { color: #cbd5e1; text-decoration: none; margin-left: 25px; font-weight: 600; font-size: 0.95rem; padding: 8px 12px; border-radius: 4px; }
+        nav a:hover, nav a.active { color: #38bdf8; background-color: rgba(56, 189, 248, 0.1); }
+
+        .cart-trigger-btn { background-color: #38bdf8; color: #0f172a; border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; cursor: pointer; margin-left: 25px; display: flex; align-items: center; gap: 8px; }
+        .cart-count-badge { background-color: #ef4444; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.75rem; }
+
+        .shop-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; padding: 40px 6%; text-align: center; }
+        .shop-banner h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; }
+        .search-container { max-width: 600px; margin: 25px auto 0 auto; }
+        .search-input { width: 100%; padding: 14px 20px; border-radius: 8px; border: none; font-size: 1rem; outline: none; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        .filter-tabs { display: flex; justify-content: center; gap: 12px; margin: 40px 0 20px 0; flex-wrap: wrap; padding: 0 6%; }
+        .tab-btn { background-color: #ffffff; color: #475569; border: 1px solid #cbd5e1; padding: 10px 24px; font-weight: 600; border-radius: 30px; cursor: pointer; }
+        .tab-btn.active { background-color: #38bdf8; color: #0f172a; border-color: #38bdf8; box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25); }
+
+        .catalog-container { padding: 20px 6%; max-width: 1300px; margin: auto; }
+        .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+        .item-card { background: #ffffff; border-radius: 10px; border: 1px solid #e2e8f0; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
+        
+        .badge-row { display: flex; align-items: center; margin-bottom: 15px; }
+        .badge { font-size: 0.72rem; text-transform: uppercase; font-weight: 700; padding: 4px 10px; border-radius: 12px; }
+        .badge-stationery { background-color: #e0f2fe; color: #0369a1; }
+        .badge-toys { background-color: #fef9c3; color: #a16207; }
+        .badge-plants { background-color: #dcfce7; color: #15803d; }
+        .badge-fertilizers { background-color: #f3e8ff; color: #6b21a8; }
+        .admin-tag { background-color: #ef4444; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 4px; margin-left: auto; font-weight: 700; }
+
+        .item-card h3 { font-size: 1.15rem; color: #0f172a; margin-bottom: 12px; font-weight: 700; }
+        .rate-row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #e2e8f0; padding-top: 12px; margin-top: auto; }
+        .rate-value { font-size: 1.2rem; font-weight: 700; color: #0f172a; }
+        .stock-label { font-size: 0.85rem; margin-top: 6px; display: flex; justify-content: space-between; color: #475569; margin-bottom: 15px; }
+        
+        .add-to-cart-btn { width: 100%; background-color: #0f172a; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .add-to-cart-btn:hover { background-color: #38bdf8; color: #0f172a; }
+        .no-results { grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #64748b; display: none; }
+
+        .cart-sidebar { position: fixed; top: 0; right: -420px; width: 400px; height: 100vh; background-color: #ffffff; box-shadow: -5px 0 25px rgba(0,0,0,0.15); z-index: 1000; transition: right 0.3s ease-in-out; display: flex; flex-direction: column; padding: 25px; }
+        .cart-sidebar.open { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; margin-bottom: 15px; }
+        .close-cart-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #64748b; }
+        .cart-items-list { flex-grow: 1; overflow-y: auto; margin-bottom: 15px; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+        .cart-item-details h4 { font-size: 0.95rem; color: #0f172a; }
+        .cart-item-details p { font-size: 0.85rem; color: #64748b; }
+        .remove-item-btn { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+        .cart-summary { background-color: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+        .summary-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; color: #0f172a; }
+        
+        .takeaway-form label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
+        .takeaway-form input { width: 100%; padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; margin-bottom: 12px; outline: none; }
+        .checkout-submit-btn { width: 100%; background-color: #22c55e; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+
+        footer { background-color: #0f172a; color: #94a3b8; text-align: center; padding: 40px 20px; margin-top: 80px; border-top: 4px solid #38bdf8; }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <a href="index.html" class="logo">NEW CALICUT TRADING</a>
+            <span>STATIONERY • GARDENING • HEAVY RENTALS</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html" class="active">Our Shop Items</a>
+            <a href="rentals.html">Heavy Tool Rentals</a>
+            <button class="cart-trigger-btn" onclick="toggleCartDrawer(true)">
+                🛒 My Basket <span class="cart-count-badge" id="globalCartCount">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <section class="shop-banner">
+        <h1>Live Stock & Catalog Pricing</h1>
+        <p>Browse active inventory items, build your cart, and reserve online for immediate counter takeaway pickup!</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search item name..." onkeyup="filterItems()">
+        </div>
+    </section>
+
+    <section class="catalog-container" style="padding-bottom: 0px; margin-bottom: -10px;">
+        <div style="background: white; border: 1px solid #cbd5e1; border-radius: 10px; padding: 22px; box-shadow: 0 4px 6px rgba(0,0,0,0.01);">
+            <h3 style="font-size: 1.1rem; color: #0f172a; margin-bottom: 5px;">🔍 Track Your Takeaway Order Status</h3>
+            <p style="color: #64748b; font-size: 0.85rem; margin-bottom: 15px;">Enter the mobile number used during checkout to view the live status of your order.</p>
+            <div style="display: flex; gap: 10px; max-width: 480px;">
+                <input type="tel" id="trackPhoneInput" class="search-input" style="padding: 10px 14px; margin: 0; box-shadow: none; border: 1px solid #cbd5e1; font-size:0.95rem;" placeholder="Enter mobile number">
+                <button onclick="checkCustomerOrderStatus()" class="checkout-submit-btn" style="width: auto; padding: 0 20px; white-space: nowrap; background-color: #38bdf8; color: #0f172a;">Find My Order</button>
+            </div>
+            <div id="trackResultContainer" style="margin-top: 15px; display: none;"></div>
+        </div>
+    </section>
+
+    <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterCategory('all')">Show All</button>
+        <button class="tab-btn" onclick="filterCategory('stationery')">Stationery</button>
+        <button class="tab-btn" onclick="filterCategory('toys')">Toys</button>
+        <button class="tab-btn" onclick="filterCategory('plants')">Plants & Flowers</button>
+        <button class="tab-btn" onclick="filterCategory('fertilizers')">Fertilizers & Seeds</button>
+    </div>
+
+    <main class="catalog-container">
+        <div class="item-grid" id="itemGrid">
+            
+            <div class="item-card" data-category="stationery">
+                <div class="badge-row"><span class="badge badge-stationery">Stationery</span></div>
+                <h3>White Cover (6.5 * 4.5) Box</h3>
+                <div>
+                    <div class="rate-row"><span>Price</span><span class="rate-value">₹225.00</span></div>
+                    <div class="stock-label"><span>Stock:</span><span>1236 Qty</span></div>
+                    <button class="add-to-cart-btn" onclick="addItemToBasket('White Cover (6.5 * 4.5) Box', 225.00)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="item-card" data-category="stationery">
+                <div class="badge-row"><span class="badge badge-stationery">Stationery</span></div>
+                <h3>Premium Color Paper A4 Loose</h3>
+                <div>
+                    <div class="rate-row"><span>Price</span><span class="rate-value">₹2.00</span></div>
+                    <div class="stock-label"><span>Stock:</span><span>350 Qty</span></div>
+                    <button class="add-to-cart-btn" onclick="addItemToBasket('Premium Color Paper A4 Loose', 2.00)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="item-card" data-category="toys">
+                <div class="badge-row"><span class="badge badge-toys">Toys</span></div>
+                <h3>Hot Wheel Racing Car Track</h3>
+                <div>
+                    <div class="rate-row"><span>Price</span><span class="rate-value">₹55.00</span></div>
+                    <div class="stock-label"><span>Stock:</span><span>66 Qty</span></div>
+                    <button class="add-to-cart-btn" onclick="addItemToBasket('Hot Wheel Racing Car Track', 55.00)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="no-results" id="noResults">No items matched your search criteria.</div>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Basket Checkout</h3>
+            <button class="close-cart-btn" onclick="toggleCartDrawer(false)">×</button>
+        </div>
+        <div class="cart-items-list" id="cartItemsContainer"></div>
+        <div class="cart-summary"><div class="summary-row"><span>Grand Total:</span><span id="cartGrandTotal">₹0.00</span></div></div>
+        <form class="takeaway-form" id="takeawayForm" onsubmit="handleTakeawayCheckout(event)">
+            <label for="buyerName">Your Full Name</label>
+            <input type="text" id="buyerName" required placeholder="John Doe">
+            <label for="buyerPhone">Contact Phone Number</label>
+            <input type="tel" id="buyerPhone" required placeholder="9876543210">
+            <button type="submit" class="checkout-submit-btn">Confirm Takeaway Order</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 NEW CALICUT TRADING. All Rights Reserved.</p>
+        <p>📍 Calicut, Kerala, India</p>
+    </footer>
+
+    <script>
+        // ==========================================================================
+        // PASTE YOUR COPIED CONFIG OBJECT DIRECTLY IN HERE EXACTLY THE SAME:
+        // ==========================================================================
+        var firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR-PROJECT-ID.firebaseapp.com",
+            databaseURL: "https://YOUR-PROJECT-ID-default-rtdb.firebaseio.com",
+            projectId: "YOUR-PROJECT-ID",
+            storageBucket: "YOUR-PROJECT-ID.appspot.com",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        
+        firebase.initializeApp(firebaseConfig);
+        var database = firebase.database();
+
+        let shoppingBasket = [];
+        let currentCategory = 'all';
+
+        window.onload = function() {
+            // Live catalog integration sync
+            database.ref('customStoreItems').on('value', function(snapshot) {
+                const adminItems = snapshot.val() || [];
+                const grid = document.getElementById('itemGrid');
+                const fallback = document.getElementById('noResults');
+
+                document.querySelectorAll('.admin-dynamic-item').forEach(el => el.remove());
+
+                adminItems.forEach(item => {
+                    let badgeClass = 'badge-stationery'; let labelText = 'Stationery';
+                    if (item.category === 'toys') { badgeClass = 'badge-toys'; labelText = 'Toys'; }
+                    else if (item.category === 'plants') { badgeClass = 'badge-plants'; labelText = 'Plants & Flowers'; }
+                    else if (item.category === 'fertilizers') { badgeClass = 'badge-fertilizers'; labelText = 'Fertilizers & Seeds'; }
+
+                    const card = document.createElement('div');
+                    card.className = 'item-card admin-dynamic-item';
+                    card.setAttribute('data-category', item.category);
+                    card.innerHTML = `
+                        <div class="badge-row"><span class="badge ${badgeClass}">${labelText}</span><span class="admin-tag">New Entry</span></div>
+                        <h3>${item.name}</h3>
+                        <div>
+                            <div class="rate-row"><span>Price</span><span class="rate-value">₹${item.rate}</span></div>
+                            <div class="stock-label"><span>Stock:</span><span>${item.stock}</span></div>
+                            <button class="add-to-cart-btn" onclick="addItemToBasket('${item.name.replace(/'/g, "\\'")}', ${item.rate})">Add to Cart</button>
+                        </div>
+                    `;
+                    grid.insertBefore(card, fallback);
+                });
+                filterItems();
+            });
+        };
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartSidebar');
+            if (open) drawer.classList.add('open'); else drawer.classList.remove('open');
+        }
+
+        function addItemToBasket(name, price) {
+            const existingItem = shoppingBasket.find(i => i.name === name);
+            if(existingItem) { existingItem.qty += 1; } else { shoppingBasket.push({ name: name, price: price, qty: 1 }); }
+            updateBasketUI(); toggleCartDrawer(true);
+        }
+
+        function removeBasketItem(name) {
+            shoppingBasket = shoppingBasket.filter(i => i.name !== name); updateBasketUI();
+        }
+
+        function updateBasketUI() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalLabel = document.getElementById('cartGrandTotal');
+            const globalCountBadge = document.getElementById('globalCartCount');
+            container.innerHTML = ''; let grandTotal = 0; let totalItemsCount = 0;
+
+            if (shoppingBasket.length === 0) {
+                container.innerHTML = `<p style="color: #94a3b8; text-align:center; padding:30px 0; font-style:italic;">Your basket is completely empty.</p>`;
+                totalLabel.innerText = "₹0.00"; globalCountBadge.innerText = "0"; return;
+            }
+
+            shoppingBasket.forEach(item => {
+                const rowCost = item.price * item.qty; grandTotal += rowCost; totalItemsCount += item.qty;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-details"><h4>${item.name}</h4><p>₹${item.price.toFixed(2)} × ${item.qty}</p></div>
+                        <div style="text-align: right;"><span style="font-weight:700; font-size:0.9rem; display:block; margin-bottom:4px;">₹${rowCost.toFixed(2)}</span>
+                        <button class="remove-item-btn" onclick="removeBasketItem('${item.name.replace(/'/g, "\\'")}')">Remove</button></div>
+                    </div>
+                `;
+            });
+            totalLabel.innerText = `₹${grandTotal.toFixed(2)}`; globalCountBadge.innerText = totalItemsCount;
+        }
+
+        function handleTakeawayCheckout(event) {
+            event.preventDefault();
+            if(shoppingBasket.length === 0) { alert("Your cart is empty!"); return; }
+
+            const clientName = document.getElementById('buyerName').value;
+            const clientPhone = document.getElementById('buyerPhone').value.trim();
+            let itemsSummary = shoppingBasket.map(i => `${i.name} (x${i.qty})`).join(', ');
+            let grandTotalCost = document.getElementById('cartGrandTotal').innerText;
+
+            const orderPayload = {
+                customerName: clientName,
+                phone: clientPhone,
+                items: itemsSummary,
+                total: grandTotalCost,
+                status: 'Pending',
+                date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+            };
+
+            // Saves directly up into the global Firebase Cloud Realtime database
+            database.ref('takeawayOrders').push(orderPayload, function(error) {
+                if(error) {
+                    alert("Sync Error: Order could not be saved to cloud database.");
+                } else {
+                    alert(`Thank you ${clientName}!\nTakeaway order placed successfully.\nUse your phone number (${clientPhone}) in the tracking box above to see when it is ready!`);
+                    shoppingBasket = []; updateBasketUI();
+                    document.getElementById('takeawayForm').reset(); toggleCartDrawer(false);
+                }
+            });
+        }
+
+        function checkCustomerOrderStatus() {
+            const phone = document.getElementById('trackPhoneInput').value.trim();
+            const resultBox = document.getElementById('trackResultContainer');
+            if(!phone) { alert("Please input your mobile number to search!"); return; }
+
+            database.ref('takeawayOrders').once('value', function(snapshot) {
+                const ordersObj = snapshot.val() || {};
+                const keys = Object.keys(ordersObj);
+                const matchingOrders = [];
+                
+                keys.forEach(k => {
+                    if(ordersObj[k].phone === phone) matchingOrders.push(ordersObj[k]);
+                });
+
+                resultBox.style.display = 'block';
+                if(matchingOrders.length === 0) {
+                    resultBox.innerHTML = `<p style="color:#ef4444; font-size:0.9rem; font-weight:700;">No active takeaway reservations found for phone number: ${phone}</p>`;
+                    return;
+                }
+
+                let html = `<h4 style="font-size:0.9rem; margin-bottom:10px; color:#0f172a;">Order History Status found (${matchingOrders.length}):</h4>`;
+                
+                matchingOrders.reverse().forEach(o => {
+                    let label = '⏳ Order Received (Pending)'; let color = '#374151'; let bg = '#f3f4f6';
+                    if(o.status === 'Processing') { label = '⚙️ Store is Processing/Packing Items'; color = '#854d0e'; bg = '#fef08a'; }
+                    else if(o.status === 'Ready') { label = '✅ Ready for Counter Takeaway Pickup!'; color = '#166534'; bg = '#bbf7d0'; }
+                    else if(o.status === 'Picked Up') { label = '📦 Handed Over / Order Picked Up'; color = '#0369a1'; bg = '#e0f2fe'; }
+
+                    html += `
+                        <div style="background:#f8fafc; padding:12px; border:1px solid #e2e8f0; border-radius:6px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                            <div>
+                                <span style="font-size:0.9rem; font-weight:700; color:#0f172a;">${o.items}</span><br>
+                                <span style="font-size:0.78rem; color:#64748b;">Ordered: ${o.date} | Total Collectible: <strong>${o.total}</strong></span>
+                            </div>
+                            <span style="background:${bg}; color:${color}; padding:4px 10px; border-radius:20px; font-weight:700; font-size:0.78rem; white-space:nowrap;">${label}</span>
+                        </div>
+                    `;
+                });
+                resultBox.innerHTML = html;
+            });
+        }
+
+        function filterCategory(category) {
+            currentCategory = category; const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active')); event.target.classList.add('active'); filterItems();
+        }
+
+        function filterItems() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.item-card'); let matchCount = 0;
+            cards.forEach(card => {
+                const name = card.querySelector('h3').innerText.toLowerCase(); const category = card.getAttribute('data-category');
+                if ((currentCategory === 'all' || category === currentCategory) && name.includes(query)) { card.style.display = 'flex'; matchCount++; } else { card.style.display = 'none'; }
+            });
+            document.getElementById('noResults').style.display = (matchCount === 0) ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>
